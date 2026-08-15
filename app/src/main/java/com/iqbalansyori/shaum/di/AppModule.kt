@@ -9,6 +9,7 @@ import com.iqbalansyori.shaum.domain.repository.FastRepository
 import com.iqbalansyori.shaum.domain.usecase.GetCurrentStreakUseCase
 import com.iqbalansyori.shaum.domain.usecase.GetInsightsUseCase
 import com.iqbalansyori.shaum.domain.usecase.GetMonthEntriesUseCase
+import com.iqbalansyori.shaum.presentation.calendar.CalendarViewModel
 import com.iqbalansyori.shaum.presentation.home.HomeViewModel
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
@@ -26,6 +27,15 @@ val appModule = module {
     factory { GetMonthEntriesUseCase(get()) }
     viewModel {
         HomeViewModel(
+            get(),
+            get(),
+            get(),
+            today = { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+        )
+    }
+    viewModel {
+        CalendarViewModel(
+            get(),
             get(),
             get(),
             get(),

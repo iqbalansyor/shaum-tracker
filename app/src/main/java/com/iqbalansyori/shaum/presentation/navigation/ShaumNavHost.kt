@@ -18,6 +18,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.iqbalansyori.shaum.presentation.calendar.CalendarRoot
 import com.iqbalansyori.shaum.presentation.components.PillNavBar
 import com.iqbalansyori.shaum.presentation.home.HomeRoot
 import com.iqbalansyori.shaum.presentation.theme.ShaumColors
@@ -76,7 +77,7 @@ fun ShaumNavHost(navController: NavHostController) {
                 HomeRoot()
             }
             composable<Route.Calendar> {
-                PlaceholderScreen("Calendar")
+                CalendarRoot()
             }
             composable<Route.Insights> {
                 PlaceholderScreen("Insights")
