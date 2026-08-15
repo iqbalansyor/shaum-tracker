@@ -11,6 +11,7 @@ import com.iqbalansyori.shaum.domain.usecase.GetInsightsUseCase
 import com.iqbalansyori.shaum.domain.usecase.GetMonthEntriesUseCase
 import com.iqbalansyori.shaum.presentation.calendar.CalendarViewModel
 import com.iqbalansyori.shaum.presentation.home.HomeViewModel
+import com.iqbalansyori.shaum.presentation.insights.InsightsViewModel
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -38,6 +39,12 @@ val appModule = module {
             get(),
             get(),
             get(),
+            get(),
+            today = { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+        )
+    }
+    viewModel {
+        InsightsViewModel(
             get(),
             today = { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
         )

@@ -21,6 +21,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import com.iqbalansyori.shaum.presentation.calendar.CalendarRoot
 import com.iqbalansyori.shaum.presentation.components.PillNavBar
 import com.iqbalansyori.shaum.presentation.home.HomeRoot
+import com.iqbalansyori.shaum.presentation.insights.InsightsRoot
 import com.iqbalansyori.shaum.presentation.theme.ShaumColors
 import kotlinx.coroutines.delay
 
@@ -80,7 +81,7 @@ fun ShaumNavHost(navController: NavHostController) {
                 CalendarRoot()
             }
             composable<Route.Insights> {
-                PlaceholderScreen("Insights")
+                InsightsRoot()
             }
             composable<Route.More> {
                 PlaceholderScreen("More")
