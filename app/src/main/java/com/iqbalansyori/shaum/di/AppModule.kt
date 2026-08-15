@@ -9,6 +9,11 @@ import com.iqbalansyori.shaum.domain.repository.FastRepository
 import com.iqbalansyori.shaum.domain.usecase.GetCurrentStreakUseCase
 import com.iqbalansyori.shaum.domain.usecase.GetInsightsUseCase
 import com.iqbalansyori.shaum.domain.usecase.GetMonthEntriesUseCase
+import com.iqbalansyori.shaum.presentation.home.HomeViewModel
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val appModule = module {
@@ -19,4 +24,12 @@ val appModule = module {
     factory { GetCurrentStreakUseCase(get()) }
     factory { GetInsightsUseCase(get()) }
     factory { GetMonthEntriesUseCase(get()) }
+    viewModel {
+        HomeViewModel(
+            get(),
+            get(),
+            get(),
+            today = { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+        )
+    }
 }

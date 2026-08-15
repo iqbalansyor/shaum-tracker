@@ -19,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.iqbalansyori.shaum.presentation.components.PillNavBar
+import com.iqbalansyori.shaum.presentation.home.HomeRoot
 import com.iqbalansyori.shaum.presentation.theme.ShaumColors
 import kotlinx.coroutines.delay
 
@@ -72,7 +73,7 @@ fun ShaumNavHost(navController: NavHostController) {
                 SplashDestination(navController = navController)
             }
             composable<Route.Home> {
-                PlaceholderScreen("Home")
+                HomeRoot()
             }
             composable<Route.Calendar> {
                 PlaceholderScreen("Calendar")
