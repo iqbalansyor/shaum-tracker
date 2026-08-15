@@ -138,7 +138,7 @@ private fun InsightsHeader(onShare: () -> Unit) {
                 .size(40.dp)
                 .clip(CircleShape)
                 .background(ShaumColors.Secondary.copy(alpha = 0.4f))
-                .border(1.dp, Color.White.copy(alpha = 0.05f), CircleShape),
+                .border(1.dp, ShaumColors.Hairline, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             IconButton(onClick = onShare) {
@@ -189,7 +189,7 @@ private fun StatTile(
         modifier = modifier
             .clip(RoundedCornerShape(24.dp))
             .background(ShaumColors.Card.copy(alpha = 0.4f))
-            .border(1.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(24.dp))
+            .border(1.dp, ShaumColors.Hairline, RoundedCornerShape(24.dp))
             .padding(24.dp)
     ) {
         Text(
@@ -229,7 +229,7 @@ private fun MonthlyFrequencyCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(40.dp))
             .background(ShaumColors.Card.copy(alpha = 0.6f))
-            .border(1.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(40.dp))
+            .border(1.dp, ShaumColors.Hairline, RoundedCornerShape(40.dp))
             .padding(28.dp)
     ) {
         Row(
@@ -317,7 +317,7 @@ private fun BreakdownRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(ShaumColors.Card.copy(alpha = 0.4f))
-            .border(1.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(24.dp))
+            .border(1.dp, ShaumColors.Hairline, RoundedCornerShape(24.dp))
             .padding(24.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically

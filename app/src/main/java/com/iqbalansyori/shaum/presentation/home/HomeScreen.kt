@@ -28,7 +28,6 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -343,7 +342,7 @@ private fun StreakCard(streak: Int, modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(40.dp))
             .background(ShaumColors.Card.copy(alpha = 0.8f))
-            .border(1.dp, Color.White.copy(alpha = 0.05f), RoundedCornerShape(40.dp))
+            .border(1.dp, ShaumColors.Hairline, RoundedCornerShape(40.dp))
             .padding(28.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -399,7 +398,7 @@ private fun StreakCard(streak: Int, modifier: Modifier = Modifier) {
                     .size(64.dp)
                     .clip(CircleShape)
                     .background(ShaumColors.Secondary.copy(alpha = 0.5f))
-                    .border(1.dp, Color.White.copy(alpha = 0.05f), CircleShape),
+                    .border(1.dp, ShaumColors.Hairline, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(

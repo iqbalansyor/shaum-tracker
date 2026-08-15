@@ -20,4 +20,7 @@ object ShaumColors {
     val Chart3 = Color(0xFF396A5B)
     val Chart4 = Color(0xFFDCCEA5)
     val Chart5 = Color(0xFF5A7768)
+
+    /** The `border-white/5` hairline seen around cards/tiles/icon buttons in the mockups. */
+    val Hairline = Color(0x0DFFFFFF)
 }
