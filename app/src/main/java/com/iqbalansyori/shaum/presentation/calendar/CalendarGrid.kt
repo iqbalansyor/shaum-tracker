@@ -39,7 +39,7 @@ import kotlinx.datetime.plus
  * A single cell in the 7-column month grid: either a blank leading spacer or
  * a real day, tagged with everything [CalendarGrid] needs to style and tap it.
  */
-private sealed interface DayCell {
+internal sealed interface DayCell {
     data object Blank : DayCell
     data class Day(
         val date: LocalDate,
@@ -52,8 +52,14 @@ private sealed interface DayCell {
  * Builds the full cell list for [year]/[month]: leading blanks so day 1 lands
  * on its correct weekday (Sunday-first, matching the mockup), followed by
  * every real day of the month styled with its [FastEntry] (if any).
+ *
+ * `internal` (not `private`) so [CalendarGridMathTest] can exercise the pure
+ * date math directly — this is the exact function where a `LocalDate.minus(
+ * LocalDate).days` bug once silently zeroed out every day cell (that API
+ * returns a calendar-unit `DatePeriod`, not a total day count); the test
+ * guards against that class of regression.
  */
-private fun buildDayCells(
+internal fun buildDayCells(
     year: Int,
     month: Int,
     today: LocalDate,
