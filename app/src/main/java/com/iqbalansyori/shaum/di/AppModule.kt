@@ -12,6 +12,7 @@ import com.iqbalansyori.shaum.domain.usecase.GetMonthEntriesUseCase
 import com.iqbalansyori.shaum.presentation.calendar.CalendarViewModel
 import com.iqbalansyori.shaum.presentation.home.HomeViewModel
 import com.iqbalansyori.shaum.presentation.insights.InsightsViewModel
+import com.iqbalansyori.shaum.presentation.more.MoreViewModel
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -49,4 +50,5 @@ val appModule = module {
             today = { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
         )
     }
+    viewModel { MoreViewModel() }
 }

@@ -22,6 +22,7 @@ import com.iqbalansyori.shaum.presentation.calendar.CalendarRoot
 import com.iqbalansyori.shaum.presentation.components.PillNavBar
 import com.iqbalansyori.shaum.presentation.home.HomeRoot
 import com.iqbalansyori.shaum.presentation.insights.InsightsRoot
+import com.iqbalansyori.shaum.presentation.more.MoreRoot
 import com.iqbalansyori.shaum.presentation.theme.ShaumColors
 import kotlinx.coroutines.delay
 
@@ -84,7 +85,7 @@ fun ShaumNavHost(navController: NavHostController) {
                 InsightsRoot()
             }
             composable<Route.More> {
-                PlaceholderScreen("More")
+                MoreRoot()
             }
         }
     }
@@ -112,12 +113,5 @@ private fun SplashDestination(navController: NavHostController) {
             fontWeight = FontWeight.Bold,
             fontSize = 40.sp
         )
-    }
-}
-
-@Composable
-private fun PlaceholderScreen(name: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = name, color = ShaumColors.Foreground)
     }
 }
