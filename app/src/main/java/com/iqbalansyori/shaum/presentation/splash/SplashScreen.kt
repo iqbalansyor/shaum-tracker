@@ -66,10 +66,18 @@ fun SplashScreen(onFinished: () -> Unit) {
         label = "splashScale"
     )
 
+    var finished by remember { mutableStateOf(false) }
+    fun finishOnce() {
+        if (!finished) {
+            finished = true
+            onFinished()
+        }
+    }
+
     LaunchedEffect(Unit) {
         visible = true
         delay(AUTO_ADVANCE_DELAY_MS)
-        onFinished()
+        finishOnce()
     }
 
     val interactionSource = remember { MutableInteractionSource() }
@@ -81,7 +89,7 @@ fun SplashScreen(onFinished: () -> Unit) {
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
-                onClick = onFinished
+                onClick = { finishOnce() }
             )
     ) {
         HillBackground(modifier = Modifier.fillMaxSize())

@@ -9,6 +9,7 @@ import com.iqbalansyori.shaum.domain.repository.FastRepository
 import com.iqbalansyori.shaum.domain.util.DataError
 import com.iqbalansyori.shaum.domain.util.EmptyResult
 import com.iqbalansyori.shaum.domain.util.Result
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.DateTimeUnit
@@ -36,6 +37,7 @@ class FastRepositoryImpl(private val dao: FastEntryDao) : FastRepository {
             dao.upsert(entry.toEntity(createdAt = System.currentTimeMillis()))
             Result.Success(Unit)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Result.Error(DataError.Local.UNKNOWN)
         }
     }
@@ -45,6 +47,7 @@ class FastRepositoryImpl(private val dao: FastEntryDao) : FastRepository {
             dao.deleteByDay(date.toEpochDays().toLong())
             Result.Success(Unit)
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Result.Error(DataError.Local.UNKNOWN)
         }
     }

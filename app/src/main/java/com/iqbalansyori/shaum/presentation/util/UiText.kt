@@ -1,5 +1,6 @@
 package com.iqbalansyori.shaum.presentation.util
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
@@ -17,5 +18,11 @@ sealed interface UiText {
     fun asString(): String = when (this) {
         is DynamicString -> value
         is StringResource -> stringResource(id, *args)
+    }
+
+    /** Non-composable resolution for call sites like [android.widget.Toast] that can't use [asString]. */
+    fun asString(context: Context): String = when (this) {
+        is DynamicString -> value
+        is StringResource -> context.getString(id, *args)
     }
 }

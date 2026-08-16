@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalCoroutinesApi::class)
+
 package com.iqbalansyori.shaum.presentation.calendar
 
 import androidx.lifecycle.SavedStateHandle
@@ -10,6 +12,7 @@ import com.iqbalansyori.shaum.domain.model.FastType
 import com.iqbalansyori.shaum.domain.usecase.GetMonthEntriesUseCase
 import com.iqbalansyori.shaum.fake.FakeFastRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
